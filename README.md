@@ -73,3 +73,63 @@ export default defineConfig([
 ])
 
 ```
+# 3D Phone Configurator
+
+An interactive 3D phone configurator built with React, TypeScript, Three.js, and React Three Fiber.
+
+## Live Demo
+
+[Open the 3D Phone Configurator](https://3d-phone-configurator.vercel.app/)
+
+## GitHub
+
+https://github.com/anilaashraf556-cpu/3d-phone-configurator
+
+## Features
+
+- Interactive 3D phone scene
+- Rotate the phone by dragging
+- Zoom in and out
+- Change phone cover color
+- Turn the phone screen on and off
+- Screen turns black and the cover becomes grey when the screen is off
+- Change screen theme colors
+- Enable and disable automatic rotation
+- Touch controls for mobile devices
+- Responsive layout
+- Reduced-motion fallback for accessibility
+
+## Technologies
+
+- React
+- TypeScript
+- Vite
+- Three.js
+- React Three Fiber
+- React Three Drei
+
+## Performance / FE-10 Note
+
+The phone uses lightweight procedural 3D geometry instead of a large external 3D model file. This avoids adding a heavy GLB asset to the project.
+
+The production build was tested with `npm run build`. The main JavaScript bundle is approximately 1.09 MB before gzip and approximately 299 KB after gzip. The larger bundle is mainly due to the Three.js and React Three Fiber libraries.
+
+The 3D experience also supports a reduced-motion fallback so users who prefer reduced motion can receive a simpler static phone preview instead of the interactive 3D scene.
+
+## What I Would Add With More Time
+
+With more time, I would:
+
+- Replace the procedural phone with a detailed optimized GLB model
+- Add different phone models
+- Add customizable cases and camera modules
+- Add realistic screen UI
+- Improve lighting and shadows
+- Add more performance optimizations such as lazy loading and code splitting
+
+## Development
+
+Install dependencies:
+
+```bash
+npm install
