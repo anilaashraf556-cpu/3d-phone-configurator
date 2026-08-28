@@ -110,11 +110,23 @@ https://github.com/anilaashraf556-cpu/3d-phone-configurator
 
 ## Performance / FE-10 Note
 
-The phone uses lightweight procedural 3D geometry instead of a large external 3D model file. This avoids adding a heavy GLB asset to the project.
+### Lighthouse Mobile Test
 
-The production build was tested with `npm run build`. The main JavaScript bundle is approximately 1.09 MB before gzip and approximately 299 KB after gzip. The larger bundle is mainly due to the Three.js and React Three Fiber libraries.
+I also tested the deployed website using Chrome Lighthouse with a mobile device simulation.
 
-The 3D experience also supports a reduced-motion fallback so users who prefer reduced motion can receive a simpler static phone preview instead of the interactive 3D scene.
+* **Performance:** 50/100
+* **Accessibility:** 100/100
+* **First Contentful Paint:** 3.3 s
+* **Largest Contentful Paint:** 3.5 s
+* **Total Blocking Time:** 3.43 s
+* **Cumulative Layout Shift:** 0
+* **Speed Index:** 5.6 s
+* **Total network payload:** approximately 301 KiB
+
+The main performance cost comes from the JavaScript required for the Three.js and React Three Fiber 3D experience. Lighthouse identified JavaScript execution and unused JavaScript as the main areas for improvement.
+
+For future optimization, I would lazy-load the 3D experience, use code splitting, and further reduce the JavaScript required during the initial page load.
+
 
 ## What I Would Add With More Time
 
@@ -129,7 +141,12 @@ With more time, I would:
 
 ## Development
 
-Install dependencies:
+Run the development server:
 
-```bash
-npm install
+npm run dev
+
+Build the project for production:
+
+npm run build
+
+The production build completes successfully with no TypeScript or build errors.
