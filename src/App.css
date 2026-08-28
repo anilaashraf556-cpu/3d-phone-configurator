@@ -1,0 +1,317 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.app {
+  min-height: 100vh;
+  padding: 30px 40px;
+}
+
+/* Header */
+
+header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+header h1 {
+  margin: 0 0 8px;
+  font-size: 36px;
+  color: #0f172a;
+}
+
+header p {
+  margin: 0;
+  font-size: 17px;
+  color: #475569;
+}
+
+/* Main layout */
+
+main {
+  max-width: 1250px;
+  margin: 0 auto;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    320px;
+
+  gap: 25px;
+
+  align-items: start;
+}
+
+/* 3D scene */
+
+.scene {
+  height: 700px;
+
+  border-radius: 24px;
+
+  background: #dbeafe;
+
+  border: 2px solid #cbd5e1;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 10px 30px
+    rgba(15, 23, 42, 0.12);
+}
+
+/* Configuration panel */
+
+aside {
+  background: white;
+
+  border-radius: 24px;
+
+  padding: 28px;
+
+  border: 2px solid #e2e8f0;
+
+  box-shadow:
+    0 10px 30px
+    rgba(15, 23, 42, 0.1);
+}
+
+aside h2 {
+  margin: 0 0 25px;
+
+  font-size: 25px;
+}
+
+aside p {
+  font-size: 17px;
+
+  font-weight: 600;
+
+  margin-bottom: 12px;
+}
+
+/* Phone colors */
+
+.colors {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, 1fr);
+
+  gap: 12px;
+
+  margin:
+    15px 0 30px;
+}
+
+.colors button {
+  height: 55px;
+
+  border-radius: 12px;
+
+  border: 3px solid #cbd5e1;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s,
+    border-color 0.2s;
+}
+
+.colors button:hover {
+  transform: scale(1.05);
+
+  border-color: #0f172a;
+}
+
+.black {
+  background: #111827;
+}
+
+.silver {
+  background: #cbd5e1;
+}
+
+.blue {
+  background: #2563eb;
+}
+
+.gold {
+  background: #d4a017;
+}
+
+/* Control buttons */
+
+.control-button {
+  width: 100%;
+
+  padding: 13px;
+
+  margin-bottom: 20px;
+
+  border: none;
+
+  border-radius: 10px;
+
+  background: #0f172a;
+
+  color: white;
+
+  font-size: 15px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+
+.control-button:hover {
+  background: #334155;
+
+  transform: translateY(-1px);
+}
+
+/* Screen colors */
+
+.screen-colors {
+  display: flex;
+
+  gap: 12px;
+
+  margin-bottom: 25px;
+}
+
+.screen-colors button {
+  width: 42px;
+
+  height: 42px;
+
+  border-radius: 50%;
+
+  border: 3px solid #cbd5e1;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s,
+    border-color 0.2s;
+}
+
+.screen-colors button:hover {
+  transform: scale(1.08);
+
+  border-color: #0f172a;
+}
+
+/* Instructions */
+
+.hint {
+  background: #f8fafc;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 14px;
+
+  padding: 18px;
+
+  color: #475569;
+
+  line-height: 2;
+
+  font-weight: normal !important;
+}
+
+/* Reduced motion fallback */
+
+.fallback {
+  height: 100%;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  text-align: center;
+
+  padding: 30px;
+}
+
+.fallback-phone {
+  font-size: 150px;
+
+  margin-bottom: 20px;
+}
+
+.fallback h2 {
+  margin: 0 0 10px;
+}
+
+.fallback p {
+  color: #475569;
+
+  max-width: 350px;
+}
+
+/* Tablet */
+
+@media (max-width: 800px) {
+  .app {
+    padding: 20px 15px;
+  }
+
+  header h1 {
+    font-size: 28px;
+  }
+
+  main {
+    grid-template-columns: 1fr;
+  }
+
+  .scene {
+    height: 550px;
+  }
+
+  aside {
+    padding: 22px;
+  }
+
+  .colors {
+    grid-template-columns:
+      repeat(4, 1fr);
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 450px) {
+  .scene {
+    height: 450px;
+  }
+
+  .colors {
+    grid-template-columns:
+      repeat(2, 1fr);
+  }
+
+  header h1 {
+    font-size: 24px;
+  }
+
+  header p {
+    font-size: 15px;
+  }
+}
